@@ -5,7 +5,9 @@ const config = {
     locateFile: filename => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/${filename}`
 };
 
+// Tratamento de erro para carregamento do sql.js
 SQL(config).then(sql => {
+    console.log('sql.js carregado com sucesso.');
     db = new sql.Database();
     
     // Criar tabela e inserir dados iniciais
@@ -26,10 +28,17 @@ SQL(config).then(sql => {
         ['Ferrari SF90 Stradale', 2021, 5000000.00, 'Híbrido plug-in com 986 cv.']);
     
     loadCars(); // Carregar lista inicial
+}).catch(err => {
+    console.error('Erro ao carregar sql.js:', err);
+    alert('Erro: Seu navegador não suporta WebAssembly ou houve problema no carregamento do SQLite. Tente um navegador moderno como Chrome.');
 });
 
 // Função para carregar carros (Select)
 function loadCars() {
+    if (!db) {
+        console.error('Banco de dados não inicializado.');
+        return;
+    }
     const carsContainer = document.getElementById('cars-container');
     carsContainer.innerHTML = '';
     
@@ -54,6 +63,10 @@ function loadCars() {
 // Função para adicionar/editar carro (Insert/Update)
 document.getElementById('car-form-element').addEventListener('submit', function(e) {
     e.preventDefault();
+    if (!db) {
+        alert('Banco de dados não inicializado.');
+        return;
+    }
     const id = document.getElementById('car-id').value;
     const modelo = document.getElementById('modelo').value;
     const ano = document.getElementById('ano').value;
@@ -76,6 +89,10 @@ document.getElementById('car-form-element').addEventListener('submit', function(
 
 // Função para editar carro
 function editCar(id) {
+    if (!db) {
+        alert('Banco de dados não inicializado.');
+        return;
+    }
     const stmt = db.prepare("SELECT * FROM carros WHERE id=?");
     stmt.bind([id]);
     if (stmt.step()) {
@@ -93,6 +110,10 @@ function editCar(id) {
 
 // Função para deletar carro (Delete)
 function deleteCar(id) {
+    if (!db) {
+        alert('Banco de dados não inicializado.');
+        return;
+    }
     if (confirm('Tem certeza que deseja deletar este carro?')) {
         db.run("DELETE FROM carros WHERE id=?", [id]);
         loadCars();
@@ -101,6 +122,10 @@ function deleteCar(id) {
 
 // Função para resetar banco (Drop)
 document.getElementById('reset-db-btn').addEventListener('click', function() {
+    if (!db) {
+        alert('Banco de dados não inicializado.');
+        return;
+    }
     if (confirm('Isso irá dropar a tabela e recriar. Todos os dados serão perdidos!')) {
         db.run("DROP TABLE IF EXISTS carros");
         db.run(`
