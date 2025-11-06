@@ -1,0 +1,147 @@
+/* Paleta: Preto (#000), Vermelho Ferrari (#D40000), Amarelo (#FFD700), Fundo escuro (#111) */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #111;
+    color: #FFD700;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+header {
+    background-color: #000;
+    color: #D40000;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(212, 0, 0, 0.3);
+    border-radius: 0 0 10px 10px;
+}
+
+h1, h2 {
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+section {
+    margin-bottom: 30px;
+    background-color: #222;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#cars-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.car-card {
+    background-color: #333;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(212, 0, 0, 0.3);
+}
+
+.car-card h3 {
+    color: #D40000;
+    margin: 0 0 10px 0;
+}
+
+.btn {
+    background-color: #D40000;
+    color: #FFD700;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin: 5px;
+}
+
+.btn:hover {
+    background-color: #B30000;
+    transform: scale(1.05);
+}
+
+.btn.secondary {
+    background-color: #555;
+}
+
+.btn.secondary:hover {
+    background-color: #777;
+}
+
+.btn.danger {
+    background-color: #FFD700;
+    color: #000;
+}
+
+.btn.danger:hover {
+    background-color: #E6C200;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 10px;
+    color: #FFD700;
+}
+
+input, textarea {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background-color: #222;
+    color: #FFD700;
+    transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    border-color: #D40000;
+    outline: none;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    #cars-container {
+        grid-template-columns: 1fr;
+    }
+    main {
+        padding: 10px;
+    }
+    header {
+        padding: 15px;
+    }
+}
